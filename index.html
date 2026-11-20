@@ -1,14 +1,204 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>School Portal</title>
+
+    <title>Vaz Preparatory School | Home</title>
+
+    <!-- Main Stylesheets -->
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="images/logo.jpg">
 </head>
+
 <body>
 
-    <!-- Page content goes here -->
+        <!-- ================= HEADER + NAVIGATION ================= -->
+    <header class="site-header">
+        <div class="container">
+
+                        <a href="index.html" class="brand">
+                <img src="images/logo.jpg" alt="Vaz Preparatory School crest">
+                <span>VAZ PREPARATORY SCHOOL</span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" type="button"
+                    aria-expanded="false" aria-controls="navLinks">Menu</button>
+
+            <nav aria-label="Main navigation">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html" class="nav-cta">Portal Login</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- ================= HERO SLIDESHOW ================= -->
+    <section class="hero" id="heroSlider" aria-label="School photo slideshow">
+
+        <!-- One div per slide. Photos go in images/ as slide1.jpg ... slide4.jpg -->
+        <div class="hero-slide hero-slide-1 active"></div>
+        <div class="hero-slide hero-slide-2"></div>
+        <div class="hero-slide hero-slide-3"></div>
+        <div class="hero-slide hero-slide-4"></div>
+
+        <div class="container hero-content">
+            <h2>Honest labor bears a lovely face</h2>
+            <hr class="hero-rule">
+            <div class="hero-links">
+                <a href="about.html">Learn about our school</a>
+                <a href="contact.html">Contact admissions</a>
+            </div>
+        </div>
+
+        <button class="hero-arrow hero-prev" id="heroPrev" type="button" aria-label="Previous slide">&#10094;</button>
+        <button class="hero-arrow hero-next" id="heroNext" type="button" aria-label="Next slide">&#10095;</button>
+
+        <div class="hero-dots" id="heroDots"></div>
+
+    </section>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main>
+
+        <!-- Welcome Banner -->
+        <section class="container section">
+                <div class="card card-featured">
+                <h2>Welcome to Vaz Preparatory School</h2>
+
+                <p>
+                    Welcome to the Vaz Preparatory School Portal.
+                    Our online platform provides convenient access
+                    to important school information and academic resources.
+                </p>
+
+                <a href="login.html" class="btn">
+                    Access School Portal
+                </a>
+            </div>
+        </section>
+
+
+        <!-- Quick Access -->
+        <section class="container section">
+
+            <h2 class="section-title">Quick Access</h2>
+
+            <div class="card-grid">
+
+                <div class="card">
+                    <h3>Student Information</h3>
+                    <p>
+                        Access available student information
+                        through the school portal.
+                    </p>
+                    <a href="login.html" class="btn">
+                        Learn More
+                    </a>
+                </div>
+
+                <div class="card">
+                    <h3>Academic Information</h3>
+                    <p>
+                        Access academic records and
+                        educational information.
+                    </p>
+                    <a href="login.html" class="btn">
+                        View Information
+                    </a>
+                </div>
+
+                <div class="card">
+                    <h3>School Administration</h3>
+                    <p>
+                        Admin smth.
+                    </p>
+                    <a href="login.html" class="btn">
+                        Portal Login
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- About the School -->
+        <section class="container section">
+
+            <div class="card">
+                <h2>About Our School</h2>
+
+                <p>
+                    Vaz Preparatory School is a Jamaican educational
+                    institution. This portal is designed to provide
+                    a central location for accessing school information
+                    and supporting communication within the school community.
+                </p>
+
+                <a href="about.html" class="btn btn-secondary">
+                    Discover More
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- Announcements -->
+        <section class="container section">
+
+            <h2 class="section-title">School Announcements</h2>
+
+            <div class="card">
+                <h3>Stay Connected</h3>
+
+                <p>
+                    Important school notices and announcements
+                    find mth online .
+                </p>
+
+                <p>
+                    Please check back for updates.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <h3>Vaz Preparatory School</h3>
+
+            <p>School Portal</p>
+
+            <p>
+                11½ Dunoon Road, Kingston 2, Jamaica
+            </p>
+
+            <p>
+                &copy; 2026 Vaz Preparatory School.
+                All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+    <script src="js/main.js"></script>
 
 </body>
 </html>
+
