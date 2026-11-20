@@ -1,4 +1,302 @@
-/* School Portal Web Application
+
+/* ==========================================
+   VAZ PREPARATORY SCHOOL PORTAL
    CIT2011 - Group Project
    Main Stylesheet
-*/
+   Richard Carr - UI/UX & Core Layout
+   ========================================== */
+
+
+/* 1. GLOBAL COLOUR VARIABLES */
+
+:root {
+    --primary-color: #173B65;
+    --secondary-color: #D6AA43;
+    --accent-color: #EAF0F6;
+
+    --text-color: #263445;
+    --light-text: #FFFFFF;
+    --background-color: #F5F7FA;
+
+    --border-color: #DCE3EA;
+
+    --success-color: #198754;
+    --danger-color: #DC3545;
+
+    --font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* 2. BASIC RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* 3. GENERAL PAGE STYLING */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+
+/* 4. HEADINGS */
+
+h1, h2, h3, h4 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+
+/* 5. LINKS */
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--secondary-color);
+}
+
+
+/* 6. MAIN PAGE CONTAINER */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* 7. WEBSITE HEADER */
+
+.site-header {
+    background-color: var(--primary-color);
+    color: var(--light-text);
+    padding: 20px 0;
+}
+
+.site-header h1 {
+    color: var(--light-text);
+    margin-bottom: 5px;
+}
+
+.site-header p {
+    margin-bottom: 0;
+}
+
+
+/* 8. NAVIGATION BAR */
+
+.navbar {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-weight: bold;
+    padding: 8px 0;
+}
+
+.nav-links a:hover {
+    color: var(--secondary-color);
+}
+
+
+/* 9. BUTTONS */
+
+.btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--light-text);
+    padding: 11px 22px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+
+/* 10. MAIN CONTENT */
+
+main {
+    padding: 35px 0;
+}
+
+.section {
+    margin-bottom: 35px;
+}
+
+.section-title {
+    border-bottom: 3px solid var(--secondary-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+
+/* 11. CARDS AND CONTENT BOXES */
+
+.card {
+    background-color: #FFFFFF;
+    padding: 25px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+
+/* 12. FORMS */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: 2px solid var(--secondary-color);
+    border-color: var(--primary-color);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+
+/* 13. TABLES */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #FFFFFF;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+}
+
+th {
+    background-color: var(--primary-color);
+    color: var(--light-text);
+}
+
+
+/* 14. WEBSITE FOOTER */
+
+.site-footer {
+    background-color: var(--primary-color);
+    color: var(--light-text);
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 40px;
+}
+
+.site-footer p {
+    margin-bottom: 5px;
+}
+
+
+/* 15. RESPONSIVE DESIGN */
+
+@media screen and (max-width: 768px) {
+
+    .container {
+        width: 94%;
+    }
+
+    .navbar .container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 20px 0;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
