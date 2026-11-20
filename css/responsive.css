@@ -1,1 +1,57 @@
 
+/* ==========================================
+   VAZ PREPARATORY SCHOOL PORTAL
+   CIT2011 - Group Project
+   Responsive Stylesheet
+   Richard Carr - UI/UX & Core Layout
+   ========================================== */
+
+
+/* TABLET DEVICES */
+
+@media screen and (max-width: 992px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* MOBILE DEVICES */
+
+@media screen and (max-width: 576px) {
+
+    .container {
+        width: 95%;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    input,
+    textarea,
+    select {
+        font-size: 16px;
+    }
+
+}
+
