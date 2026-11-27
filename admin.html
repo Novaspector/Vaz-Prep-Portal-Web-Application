@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vaz Preparatory Administrative Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="admin.js" defer></script>
+  </head>
+  <body>
+    <header class="admin-header">
+      <div class="admin-header__logo">
+        <img src="images/logo.jpeg" alt="Vaz Preparatory Logo" />
+      </div>
+      <div class="admin-header__title">
+        <h1>Vaz Preparatory Administrative Dashboard</h1>
+        <p>Welcome, Admin!</p>
+      </div>
+      <span class="role">Administrator</span>
+    </header>
+
+    <main class="page-container">
+      <section class="welcome-section">
+      <div>
+        <p class="eyebrow">Student Management</p>
+        <h2>Student Administration</h2>
+        <p class = "muted"> Register students, update information, and manage enrollments.</p>
+      </div>
+      </section>
+      
+      <section class="summary" aria-label="Student Summary">
+        <article class="summary-box">
+          <p>Total Students</p>
+          <h3 id="total-students">0</h3>
+        </article>
+        <article class="summary-box">
+          <p>Active Students</p>
+          <h3 id="active-students">0</h3>
+        </article>
+        <article class="summary-box">
+          <p>Inactive Students</p>
+          <h3 id="inactive-students">0</h3>
+        </article>
+      </section>
+
+      <section class="content-card">
+        <div class="content-header">
+          <h2 id="form-heading">Register New Student</h2>
+          <p class="muted">Fill out the form below to register a new student.</p>
+        </div>
+      </section>
+      
+      <form id="student-form">
+        <input type="hidden" id="edit-index">
+        <div class="form-group">
+          <label for="student-id">Student ID</label>
+          <input type="text" id="student-id" placeholder="e.g: 1234VPS" required maxlength="10">
+        </div>
+
+        <div class="form-group">
+          <label for="first-name">First Name</label>
+          <input type="text" id="first-name" required maxlength="50">
+        </div>
+
+        <div class="form-group">
+          <label for="last-name">Last Name</label>
+          <input type="text" id="last-name" required maxlength="50">
+        </div>
+
+        <div class="form-group">
+          <label for="date-of-birth">Date of Birth</label>
+          <input type="date" id="date-of-birth" required>
+        </div>
+
+        <div class="form-group">
+          <label for="gender">Gender</label>
+          <select id="gender" required>
+            <option value="">Select Gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="grade">Grade</label>
+          <select id="grade" required>
+            <option value="">Select Grade</option>
+            <option value="Grade 1">Grade 1</option>
+            <option value="Grade 2">Grade 2</option>
+            <option value="Grade 3">Grade 3</option>
+            <option value="Grade 4">Grade 4</option>
+            <option value="Grade 5">Grade 5</option>
+            <option value="Grade 6">Grade 6</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="parent-name">Parent/Guardian Name</label>
+          <input type="text" id="parent-name" required maxlength="100">
+        </div>
+
+        <div class="form-group">
+          <label for="parent-contact">Parent/Guardian Contact</label>
+          <input type="tel" id="parent-contact" placeholder="e.g: (876) 456-7890" required maxlength="15">
+        </div>
+
+        <div class="form-group">
+          <label for="status">Status</label>
+          <select id="status" required>
+            <option value="">Select Status</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>  
+
+        <div class="form-actions">
+          <button type="submit" id="submit-button">Register Student</button>
+          <button type="button" id="reset-button">Reset Form</button>
+        </div>
+        <p id="form-message" class="form-message"></p>
+      </form>
+
+      <section class="content-card">
+        <div class="table-heading">
+          <div>
+          <h2>Registered Students</h2>
+          <p class="muted">View, edit, or delete registered students below.</p>
+          </div>
+        <input type="text" id="search-input" class="search-input" placeholder="Search by Student ID, Name, or Grade" aria-label="Search Students">
+      </div> 
+
+      <div class="table-container">
+        <table id="students-table">
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>First Name</th>
+              <th>Last Name</th>
+              <th>Date of Birth</th>
+              <th>Gender</th>
+              <th>Grade</th>
+              <th>Parent/Guardian Name</th>
+              <th>Parent/Guardian Contact</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="students-table-body">
+            <tr>
+              <td colspan="10" class="no-data">No students registered yet.</td>
+            </tr>
+            <!-- Student rows will be dynamically added here -->
+          </tbody>
+        </table>
+      </div>
+      </section>
+      <p class="footer">Demonstration Portal for Vaz Prep for CIT2011 Group Project</p>
+    </main>
+  </body>
+</html>
