@@ -1,7 +1,7 @@
 /* ==========================================
    VAZ PREPARATORY SCHOOL PORTAL
    CIT2011 - Group Project
-   main.js - shared site scripts (header menu + hero slideshow)
+   main.js - shared site scripts 
    Student 1: UI/UX & Core Layout Architect
    Name: Richard Carr  ID#: 2305843  
    ========================================== */
@@ -87,4 +87,29 @@ if (heroSlider) {
 
     showSlide(0);
     startTimer();
+}
+
+/* ---------- 3. CONTACT FORM ---------- */
+const contactForm = document.getElementById("contactForm");
+const formMessage = document.getElementById("formMessage");
+
+if (contactForm && formMessage) {
+    contactForm.addEventListener("submit", function (event) {
+        // Prevent the browser from reloading the page
+        event.preventDefault();
+
+        // Get the visitor's name
+        const visitorName = document.getElementById("fullName").value.trim();
+
+        // Display a confirmation message
+        formMessage.textContent =
+            "Thank you, " + visitorName +
+            "! Your form has been submitted for demonstration purposes. " +
+            "No email has been sent to the school.";
+
+        formMessage.style.display = "block";
+
+        // Clear the form fields
+        contactForm.reset();
+    });
 }
