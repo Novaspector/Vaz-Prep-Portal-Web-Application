@@ -1,0 +1,335 @@
+/* VAZ PREPARATORY SCHOOL
+   Group members: [Add full names, ID numbers and lab day/time]
+*/
+
+/* GENERAL */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #f4f6fa;
+    color: #202b3c;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+.viewer-header {
+    background: #102a43;
+    color: #ffffff;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.viewer-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.viewer-brand img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 50%;
+    padding: 4px;
+}
+
+.viewer-brand h1 {
+    font-size: 20px;
+    margin-bottom: 2px;
+}
+
+.viewer-brand p {
+    color: #d9e2ec;
+    font-size: 13px;
+}
+
+.viewer-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.viewer-role {
+    background: #d9e2ec;
+    color: #102a43;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.viewer-logout {
+    border: none;
+    background: #c0392b;
+    color: #ffffff;
+    padding: 10px 17px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.viewer-logout:hover {
+    background: #a93226;
+}
+
+/* MAIN CONTAINER */
+.viewer-container {
+    width: 90%;
+    max-width: 1250px;
+    margin: 35px auto;
+}
+
+/* WELCOME */
+.viewer-welcome {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border-left: 5px solid #d4a017;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.viewer-eyebrow {
+    color: #b8860b;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+.viewer-welcome h2 {
+    color: #102a43;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.viewer-notice {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 12px;
+    background: #fff7df;
+    color: #765600;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+/* SUMMARY */
+.viewer-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.viewer-summary-card {
+    background: #ffffff;
+    padding: 23px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.viewer-summary-card span {
+    display: block;
+    color: #627d98;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.viewer-summary-card strong {
+    color: #102a43;
+    font-size: 25px;
+}
+
+/* PANELS */
+.viewer-panel {
+    background: #ffffff;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.viewer-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.viewer-section-heading h2 {
+    color: #102a43;
+    font-size: 21px;
+}
+
+/* SEARCH */
+#viewer-search {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #bcccdc;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+#viewer-search:focus {
+    border-color: #d4a017;
+    box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.12);
+}
+
+.viewer-help {
+    color: #627d98;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* TABLES */
+.viewer-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.viewer-panel table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.viewer-panel th,
+.viewer-panel td {
+    padding: 13px 14px;
+    text-align: left;
+    border-bottom: 1px solid #e6edf3;
+    font-size: 14px;
+}
+
+.viewer-panel th {
+    background: #102a43;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.viewer-panel tbody tr:hover {
+    background: #f7f9fc;
+}
+
+.viewer-panel td {
+    color: #334e68;
+}
+
+.viewer-empty {
+    text-align: center !important;
+    padding: 25px !important;
+    color: #829ab1 !important;
+}
+
+.viewer-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.viewer-status.active,
+.viewer-status.paid {
+    background: #d9f2e6;
+    color: #176b42;
+}
+
+.viewer-status.inactive,
+.viewer-status.outstanding,
+.viewer-status.pending {
+    background: #fde8e7;
+    color: #a93226;
+}
+
+.viewer-status.partial {
+    background: #fff1cc;
+    color: #8a6200;
+}
+
+/* REPORTS */
+.viewer-report-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.viewer-report-item {
+    background: #f4f6fa;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.viewer-report-item span {
+    display: block;
+    color: #627d98;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.viewer-report-item strong {
+    color: #102a43;
+    font-size: 21px;
+}
+
+/* FOOTER */
+.viewer-footer {
+    background: #102a43;
+    color: #d9e2ec;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .viewer-summary,
+    .viewer-report-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .viewer-header {
+        align-items: flex-start;
+    }
+
+    .viewer-header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .viewer-container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .viewer-welcome,
+    .viewer-panel {
+        padding: 18px;
+    }
+
+    .viewer-welcome h2 {
+        font-size: 21px;
+    }
+
+    .viewer-summary,
+    .viewer-report-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .viewer-brand h1 {
+        font-size: 17px;
+    }
+}

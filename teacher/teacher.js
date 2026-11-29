@@ -1,29 +1,39 @@
+
+// VAZ PREPARATORY SCHOOL
+// TEACHER DASHBOARD
+// Shared Student and Grade Management
+
+// STORAGE KEYS
+const STUDENT_STORAGE_KEY = "vazStudents";
+const GRADE_STORAGE_KEY = "vazGrades";
+
+// TEACHER INFORMATION
 const logged_in_teacher = "Mrs. Brown";
 
-teacher_name.textContent = logged_in_teacher;
+const teacherNameElement = document.getElementById("teacher_name");
 
+if (teacherNameElement) {
+    teacherNameElement.textContent = logged_in_teacher;
+}
 
-// This is getting the class dropdown
+// PAGE ELEMENTS
 const class_dropdown = document.getElementById("class_dropdown");
-
-// This is getting the subject dropdown
 const subject_dropdown = document.getElementById("subject_dropdown");
-
-// This is getting the student report dropdown
 const report_student = document.getElementById("report_student");
 
 const submit_grades = document.getElementById("submit_grades");
-
-// Gets the Generate Report Card button
 const generate_report = document.getElementById("generate_report");
-
-// Gets the report card display area
 const report_card = document.getElementById("report_card");
-
 const print_report = document.getElementById("print_report");
 
+const load_students = document.getElementById("load_students");
+const student_list = document.getElementById("student_list");
+const grade_student_list = document.getElementById("grade_student_list");
 
-// Temporary class and subject information for now...Will connect it to member 2 shared storage later
+const selection_error = document.getElementById("selection_error");
+const term_dropdown = document.getElementById("term_dropdown");
+
+// CLASS AND SUBJECT INFORMATION
 const class_data = {
     "Grade 1": ["Mathematics", "English Language", "Science"],
     "Grade 2": ["Mathematics", "English Language", "Science"],
@@ -31,65 +41,159 @@ const class_data = {
     "Grade 4": ["Mathematics", "English Language", "Science"],
     "Grade 5": ["Mathematics", "English Language", "Science"],
     "Grade 6": ["Mathematics", "English Language", "Science"]
-
-    
 };
 
-// Temporary student records
-const students = [
-    {
-        id: "ST001",
-        name: "Student One",
-        class: "Grade 4",
-        subjects: ["Mathematics", "Science"]
-    },
-    {
-        id: "ST002",
-        name: "Student Two",
-        class: "Grade 4",
-        subjects: ["Mathematics", "English Language"]
-    },
-    {
-        id: "ST003",
-        name: "Student Three",
-        class: "Grade 5",
-        subjects: ["Mathematics", "Science"]
+// SHARED STORAGE FUNCTIONS
+
+function getStudents() {
+    try {
+        const students = JSON.parse(
+            localStorage.getItem(STUDENT_STORAGE_KEY) || "[]"
+        );
+
+        return Array.isArray(students) ? students : [];
+
+    } catch (error) {
+        console.error("Unable to load student records:", error);
+        return [];
     }
-];
+}
 
-// Load students into the report card dropdown
-students.forEach(function(student) {
+function getGrades() {
+    try {
+        const grades = JSON.parse(
+            localStorage.getItem(GRADE_STORAGE_KEY) || "[]"
+        );
 
-    const option = document.createElement("option");
+        return Array.isArray(grades) ? grades : [];
 
-    option.value = student.id;
-    option.textContent = student.name;
+    } catch (error) {
+        console.error("Unable to load grade records:", error);
+        return [];
+    }
+}
 
-    report_student.appendChild(option);
+function saveGrades(grades) {
+    try {
+        localStorage.setItem(
+            GRADE_STORAGE_KEY,
+            JSON.stringify(grades)
+        );
 
-});
+        return true;
 
-// Stores submitted student grades...temporary storage will connect to Local Storage later
-let student_grades = JSON.parse(localStorage.getItem("student_grades")) || [];
+    } catch (error) {
+        console.error("Unable to save grades:", error);
+        alert("Unable to save grades. Please try again.");
+        return false;
+    }
+}
 
+// STUDENT INFORMATION HELPERS
+
+function getStudentId(student) {
+    return String(
+        student.studentId ||
+        student.id ||
+        student.admissionNumber ||
+        ""
+    );
+}
+
+function getStudentName(student) {
+    if (student.name) return student.name;
+    if (student.fullName) return student.fullName;
+    if (student.studentName) return student.studentName;
+
+    return (
+        (student.firstName || "") +
+        " " +
+        (student.lastName || "")
+    ).trim();
+}
+
+function getStudentGrade(student) {
+    return String(student.grade || student.class || "");
+}
+
+// LOAD STUDENTS INTO REPORT DROPDOWN
+
+function loadReportStudents() {
+
+    const students = getStudents();
+
+    report_student.innerHTML =
+        '<option value="">Choose a Student</option>';
+
+    students.forEach(function(student) {
+
+        const option = document.createElement("option");
+
+        option.value = getStudentId(student);
+        option.textContent =
+            getStudentName(student) +
+            " (" + getStudentId(student) + ")";
+
+        report_student.appendChild(option);
+
+    });
+}
+
+// LOAD CLASSES FROM REGISTERED STUDENTS
+
+function loadAvailableClasses() {
+
+    const students = getStudents();
+
+    const availableGrades = [
+        ...new Set(
+            students
+                .map(getStudentGrade)
+                .filter(grade => grade !== "")
+        )
+    ];
+
+    class_dropdown.innerHTML =
+        '<option value="">Choose a Class</option>';
+
+    availableGrades.forEach(function(grade) {
+
+        const option = document.createElement("option");
+
+        option.value = grade;
+        option.textContent = grade;
+
+        class_dropdown.appendChild(option);
+
+    });
+
+    if (availableGrades.length === 0) {
+
+        selection_error.textContent =
+            "No registered students were found. Please register students through the Admin dashboard.";
+
+    } else {
+
+        selection_error.textContent = "";
+
+    }
+}
+
+// CLASS DROPDOWN
 
 class_dropdown.addEventListener("change", function() {
 
-    // Grabbing the selected class
     const selected_class = class_dropdown.value;
 
-    // Clear error message when teacher selects a class
     selection_error.textContent = "";
 
-    // Getting the subjects for the class
+    subject_dropdown.innerHTML =
+        '<option value="">Choose a Subject</option>';
+
     const subjects = class_data[selected_class];
 
-    // Clearing the subject dropdown
-    subject_dropdown.innerHTML = '<option value="">Choose a Subject</option>';
-    if (!subjects) {
-    return;
-}
-    // Adding the available subjects
+    if (!subjects) return;
+
     subjects.forEach(function(subject) {
 
         const option = document.createElement("option");
@@ -103,263 +207,335 @@ class_dropdown.addEventListener("change", function() {
 
 });
 
-// Clear error when teacher selects a subject
+// CLEAR ERROR WHEN SUBJECT IS SELECTED
+
 subject_dropdown.addEventListener("change", function() {
 
-    if (class_dropdown.value !== "" &&
-        subject_dropdown.value !== "") {
-
+    if (
+        class_dropdown.value !== "" &&
+        subject_dropdown.value !== ""
+    ) {
         selection_error.textContent = "";
-
     }
 
 });
 
-const load_students = document.getElementById("load_students");
-
-const student_list = document.getElementById("student_list");
-const grade_student_list = document.getElementById("grade_student_list");
-const selection_error = document.getElementById("selection_error");
-
+// LOAD STUDENTS FOR SELECTED CLASS
 
 load_students.addEventListener("click", function() {
 
-    // Get the selected class and subject
     const selected_class = class_dropdown.value;
     const selected_subject = subject_dropdown.value;
 
     if (selected_class === "" || selected_subject === "") {
 
-          selection_error.textContent =
-        "Please select a class and subject before loading students.";
-    return;
-}
+        selection_error.textContent =
+            "Please select a class and subject before loading students.";
 
-    // Clear the previous student list
-    student_list.innerHTML = "";
-    grade_student_list.innerHTML = "";
-
-    // Find students matching the selected class and subject
-    const filtered_students = students.filter(function(student) {
-        return student.class === selected_class &&
-               student.subjects.includes(selected_subject);
-    });
-
-    // Display a message if no students are found
-    if (filtered_students.length === 0) {
-        student_list.innerHTML = "<tr><td colspan='5'>No students found.</td></tr>";
         return;
     }
 
-    
-filtered_students.forEach(function(student) {
+    student_list.innerHTML = "";
+    grade_student_list.innerHTML = "";
 
-    // Create a row for the Student List table
-    const student_row = document.createElement("tr");
+    const students = getStudents();
 
-    student_row.innerHTML = `
-        <td>${student.id}</td>
-        <td>${student.name}</td>
-        <td>${student.class}</td>
-    `;
+    const filtered_students = students.filter(function(student) {
 
-    student_list.appendChild(student_row);
+        return getStudentGrade(student) === selected_class;
 
+    });
 
-    // Create a row for the Grade Entry table
-    const grade_row = document.createElement("tr");
+    if (filtered_students.length === 0) {
 
-    grade_row.innerHTML = `
-        <td>${student.id}</td>
-        <td>${student.name}</td>
-        <td><input type="number" class="classwork" min="0" max="100"></td>
-        <td><input type="number" class="test" min="0" max="100"></td>
-        <td><input type="number" class="examination" min="0" max="100"></td>
-    `;
+        student_list.innerHTML =
+            "<tr><td colspan='5'>No students found in this class.</td></tr>";
 
-    grade_student_list.appendChild(grade_row);
+        grade_student_list.innerHTML =
+            "<tr><td colspan='5'>No students available for grade entry.</td></tr>";
+
+        return;
+    }
+
+    filtered_students.forEach(function(student) {
+
+        const student_id = getStudentId(student);
+        const student_name = getStudentName(student);
+
+        // STUDENT LIST TABLE
+        const student_row = document.createElement("tr");
+
+        const id_cell = document.createElement("td");
+        id_cell.textContent = student_id;
+
+        const name_cell = document.createElement("td");
+        name_cell.textContent = student_name;
+
+        const class_cell = document.createElement("td");
+        class_cell.textContent = selected_class;
+
+        student_row.appendChild(id_cell);
+        student_row.appendChild(name_cell);
+        student_row.appendChild(class_cell);
+
+        student_list.appendChild(student_row);
+
+        // GRADE ENTRY TABLE
+        const grade_row = document.createElement("tr");
+
+        const grade_id_cell = document.createElement("td");
+        grade_id_cell.textContent = student_id;
+
+        const grade_name_cell = document.createElement("td");
+        grade_name_cell.textContent = student_name;
+
+        grade_row.appendChild(grade_id_cell);
+        grade_row.appendChild(grade_name_cell);
+
+        ["classwork", "test", "examination"].forEach(function(type) {
+
+            const cell = document.createElement("td");
+
+            const input = document.createElement("input");
+
+            input.type = "number";
+            input.className = type;
+            input.min = "0";
+            input.max = "100";
+            input.step = "0.01";
+            input.required = true;
+            input.placeholder = "0-100";
+
+            cell.appendChild(input);
+            grade_row.appendChild(cell);
+
+        });
+
+        grade_student_list.appendChild(grade_row);
+
+    });
 
 });
 
-});
-
+// SUBMIT STUDENT GRADES
 
 submit_grades.addEventListener("click", function() {
 
-    // Get all the student rows in the grade table
     const rows = grade_student_list.querySelectorAll("tr");
 
-    // Check whether students have been loaded
     if (rows.length === 0) {
+
         alert("Please load students first.");
         return;
     }
 
-    // Check whether an academic term has been selected
-    const selected_term = document.getElementById("term_dropdown").value;
+    const selected_term = term_dropdown.value;
 
     if (selected_term === "") {
+
         alert("Please select an academic term.");
         return;
     }
 
-    // Temporary array for the grades being submitted...will connect to Local Storage later
+    const selected_class = class_dropdown.value;
+    const selected_subject = subject_dropdown.value;
+
     const new_grades = [];
-    let valid = true;
 
-
-    // Go through each student's row
-    rows.forEach(function(row) {
+    // VALIDATE ALL MARKS BEFORE SAVING
+    for (const row of rows) {
 
         const classwork = row.querySelector(".classwork").value;
         const test = row.querySelector(".test").value;
         const examination = row.querySelector(".examination").value;
 
-        // Check that all marks have been entered
-        if (classwork === "" || test === "" || examination === "") {
-            alert("Please enter all student marks.");
-            valid = false;
-            return;
-        }
-
-        // Check that marks are between 0 and 100
         if (
-            Number(classwork) < 0 || Number(classwork) > 100 ||
-            Number(test) < 0 || Number(test) > 100 ||
-            Number(examination) < 0 || Number(examination) > 100
+            classwork === "" ||
+            test === "" ||
+            examination === ""
         ) {
-            alert("Marks must be between 0 and 100.");
-            valid = false;
+
+            alert("Please enter all student marks.");
             return;
         }
 
-        // Get student information from the row
+        const marks = [
+            Number(classwork),
+            Number(test),
+            Number(examination)
+        ];
+
+        if (
+            marks.some(mark =>
+                !Number.isFinite(mark) ||
+                mark < 0 ||
+                mark > 100
+            )
+        ) {
+
+            alert("Marks must be between 0 and 100.");
+            return;
+        }
+
         const student_id = row.cells[0].textContent;
         const student_name = row.cells[1].textContent;
 
-        // Create a grade record
+        const average = (
+            marks[0] + marks[1] + marks[2]
+        ) / 3;
+
         const grade_record = {
+
+            // Shared student identification
+            studentId: student_id,
             student_id: student_id,
+            studentName: student_name,
             student_name: student_name,
-            class: class_dropdown.value,
-            subject: subject_dropdown.value,
+
+            // Academic information
+            grade: selected_class,
+            class: selected_class,
+            subject: selected_subject,
             term: selected_term,
-            classwork: Number(classwork),
-            test: Number(test),
-            examination: Number(examination)
+
+            // Assessment marks
+            classwork: marks[0],
+            test: marks[1],
+            examination: marks[2],
+
+            // Calculated result
+            score: Number(average.toFixed(2)),
+            average: Number(average.toFixed(2))
         };
 
         new_grades.push(grade_record);
 
-    });
-
-   // Saving the submitted grades
-if (!valid) {
-    return;
-}
-
-// Check whether each grade already exists
-new_grades.forEach(function(new_grade) {
-
-    const existing_grade = student_grades.find(function(grade) {
-
-        return grade.student_id === new_grade.student_id &&
-               grade.subject === new_grade.subject &&
-               grade.term === new_grade.term;
-
-    });
-
-    // Update existing grade if found
-    if (existing_grade) {
-
-        Object.assign(existing_grade, new_grade);
-
-    } else {
-
-        // Otherwise add a new grade
-        student_grades.push(new_grade);
-
     }
 
+    // LOAD EXISTING SHARED GRADES
+    const student_grades = getGrades();
+
+    // UPDATE OR ADD GRADES
+    new_grades.forEach(function(new_grade) {
+
+        const existing_index = student_grades.findIndex(function(grade) {
+
+            const existing_student_id =
+                String(grade.studentId || grade.student_id || "");
+
+            return (
+                existing_student_id === new_grade.studentId &&
+                grade.subject === new_grade.subject &&
+                grade.term === new_grade.term
+            );
+
+        });
+
+        if (existing_index !== -1) {
+
+            student_grades[existing_index] = {
+                ...student_grades[existing_index],
+                ...new_grade
+            };
+
+        } else {
+
+            student_grades.push(new_grade);
+
+        }
+
+    });
+
+    // SAVE TO SHARED STORAGE
+    if (!saveGrades(student_grades)) return;
+
+    alert("Grades submitted successfully!");
+
 });
 
-// Save updated grades to Local Storage
-localStorage.setItem(
-    "student_grades",
-    JSON.stringify(student_grades)
-);
-
-alert("Grades submitted successfully!");
-
-});
-
+// GENERATE STUDENT REPORT CARD
 
 generate_report.addEventListener("click", function() {
 
-    // Get the selected student ID
     const selected_student = report_student.value;
 
-    // Check whether a student was selected
     if (selected_student === "") {
+
         alert("Please select a student.");
         return;
     }
 
-    // Find the selected student's information
+    const students = getStudents();
+
     const student = students.find(function(student) {
-        return student.id === selected_student;
+
+        return getStudentId(student) === selected_student;
+
     });
 
-    // Get the student's saved grades
+    if (!student) {
+
+        alert("Student record could not be found.");
+        return;
+    }
+
+    const student_grades = getGrades();
+
     const student_results = student_grades.filter(function(grade) {
-        return grade.student_id === selected_student;
+
+        const grade_student_id =
+            String(grade.studentId || grade.student_id || "");
+
+        return grade_student_id === selected_student;
+
     });
 
-    // Check whether the student has any grades
     if (student_results.length === 0) {
+
         alert("No grades found for this student.");
         return;
     }
 
-    // Calculate the average for each subject
     let total_average = 0;
-
     let report_content = "";
 
     student_results.forEach(function(grade) {
 
         const subject_average = (
-            grade.classwork +
-            grade.test +
-            grade.examination
+            Number(grade.classwork || 0) +
+            Number(grade.test || 0) +
+            Number(grade.examination || 0)
         ) / 3;
 
         total_average += subject_average;
 
         report_content += `
             <tr>
-                <td>${grade.subject}</td>
-                <td>${grade.term}</td>
-                <td>${grade.classwork}</td>
-                <td>${grade.test}</td>
-                <td>${grade.examination}</td>
+                <td>${grade.subject || "-"}</td>
+                <td>${grade.term || "-"}</td>
+                <td>${grade.classwork ?? "-"}</td>
+                <td>${grade.test ?? "-"}</td>
+                <td>${grade.examination ?? "-"}</td>
                 <td>${subject_average.toFixed(2)}%</td>
             </tr>
         `;
 
     });
 
-    // Calculate the overall average
-    const overall_average = total_average / student_results.length;
+    const overall_average =
+        total_average / student_results.length;
 
-    // Display the report card
+    const student_name = getStudentName(student);
+    const student_id = getStudentId(student);
+    const student_class = getStudentGrade(student);
+
     report_card.innerHTML = `
         <h3>VAZ PREPARATORY SCHOOL</h3>
         <h4>STUDENT REPORT CARD</h4>
 
-        <p>Student Name: ${student.name}</p>
-        <p>Student ID: ${student.id}</p>
-        <p>Class: ${student.class}</p>
+        <p>Student Name: ${student_name}</p>
+        <p>Student ID: ${student_id}</p>
+        <p>Class: ${student_class}</p>
 
         <h4>Academic Performance</h4>
 
@@ -385,10 +561,16 @@ generate_report.addEventListener("click", function() {
 
 });
 
-// Print the generated report card
+// PRINT REPORT CARD
+
 print_report.addEventListener("click", function() {
 
-    if (report_card.innerHTML === "<h3>Student Report Card</h3>") {
+    if (
+        !report_card.innerHTML ||
+        report_card.innerHTML.trim() === "" ||
+        report_card.innerHTML === "<h3>Student Report Card</h3>"
+    ) {
+
         alert("Please generate a report card first.");
         return;
     }
@@ -402,18 +584,26 @@ print_report.addEventListener("click", function() {
 const teacherNavLinks = document.querySelectorAll(".nav-links a");
 
 teacherNavLinks.forEach(function(link) {
+
     link.addEventListener("click", function() {
 
-        // Only change the highlight for dashboard section links
-        if (this.getAttribute("href").startsWith("#")) {
+        if (this.getAttribute("href")?.startsWith("#")) {
 
-            // Remove the highlight from the previous link
             teacherNavLinks.forEach(function(navLink) {
+
                 navLink.classList.remove("active");
+
             });
 
-            // Highlight the selected link
             this.classList.add("active");
+
         }
+
     });
+
 });
+
+// INITIALISE TEACHER DASHBOARD
+
+loadAvailableClasses();
+loadReportStudents();
