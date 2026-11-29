@@ -234,7 +234,7 @@ CSS media queries, Flexbox, and CSS Grid are used to support responsive layouts.
 ## Project Links
 
 - **GitHub Repository:** https://github.com/Novaspector/Vaz-Prep-Portal-Web-Application
-- **Live Website:** 
+- **Live Website:** https://novaspector.github.io/Vaz-Prep-Portal-Web-Application/
 
 ---
 
