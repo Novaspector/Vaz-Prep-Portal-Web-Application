@@ -625,3 +625,79 @@ th {
         padding: 25px;
     }
 }
+
+
+/* ==========================================
+   LOGIN PAGE STYLING
+   Student 1 - UI/UX & Core Layout
+   ========================================== */
+
+.login-section {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background-color: #FFFFFF;
+    padding: 35px 32px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+    text-align: center;
+}
+
+.login-logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    margin: 0 auto 12px;
+    display: block;
+}
+
+.login-card h1 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.login-intro {
+    color: #666666;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.login-card .form-group {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+.login-card input {
+    width: 100%;
+}
+
+.login-btn {
+    width: 100%;
+    margin-top: 8px;
+}
+
+#loginMessage {
+    font-size: 13px;
+    color: #666666;
+    margin-top: 15px;
+}
+
+.login-back {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-back:hover {
+    color: var(--secondary-color);
+}
+

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Vaz Preparatory School | Home</title>
+    <title>Vaz Preparatory School | login</title>
 
     <!-- Main Stylesheets -->
     <link rel="stylesheet" href="css/style.css">
@@ -34,6 +34,71 @@
 
         </div>
     </header>
+
+<!-- ================= LOGIN CONTENT ================= -->
+<main class="container section">
+
+    <section class="login-section">
+
+        <div class="login-card">
+
+            <img src="images/logo.jpg"
+                 alt="Vaz Preparatory School crest"
+                 class="login-logo">
+
+            <h1>School Portal</h1>
+
+            <p class="login-intro">
+                Welcome to Vaz Preparatory School.
+                Please sign in to access your portal.
+            </p>
+
+            <!-- Authentication will be connected by Student 2 -->
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn login-btn">
+                    Sign In
+                </button>
+
+                <p id="loginMessage">
+                    Access is available to authorised school users.
+                </p>
+
+            </form>
+
+            <a href="index.html" class="login-back">
+                Return to School Website
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
 
     <!-- ================= FOOTER ================= -->
     <footer class="site-footer">

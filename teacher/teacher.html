@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard | Vaz Preparatory School</title>
+
+    <!-- Shared School Website Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <!-- Teacher Dashboard Specific Styles -->
+    <link rel="stylesheet" href="teacher.css">
+
+</head>
+<body>
+    
+<header class="site-header">
+    <div class="container">
+
+        <a href="index.html" class="brand">
+            <img src="../images/logo.jpg" alt="Vaz Preparatory School Logo">
+            <span>VAZ PREPARATORY SCHOOL</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button"
+            aria-expanded="false" aria-controls="navLinks">
+            Menu
+        </button>
+
+        <nav aria-label="Teacher navigation">
+            <ul class="nav-links" id="navLinks">
+                <a href="teacher.html" class="active" aria-current="page">Dashboard</a>
+
+                <li><a href="#subject-section">My Classes</a></li>
+
+                <li><a href="#grade-section">Enter Grades</a></li>
+
+                <li><a href="#report-section">Report Cards</a></li>
+
+                <li><a href="../login.html" class="nav-cta">Logout</a></li>
+            </ul>
+        </nav>
+
+    </div>
+</header>
+<main class="mainContainer">
+
+    <section>
+        <h1>Teacher Dashboard</h1>
+
+        <p class="welcome_message">Welcome back, <span id="teacher_name">Teacher</span>!</p>
+
+        <p class="welcome_message">
+            Manage your classes, enter student grades
+            and generate student report cards.
+        </p>
+    </section>
+
+
+<section class="dashboard-stats">
+
+    <article class="stat-card">
+        <h3>Assigned Classes</h3>
+        <h4>0</h4>
+    </article>
+
+    <article class="stat-card">
+        <h3>Assigned Subjects</h3>
+        <h4>0</h4>
+    </article>
+
+    <article class="stat-card">
+        <h3>Total Students</h3>
+        <h4>0</h4>
+    </article>
+
+    <article class="stat-card">
+        <h3>Grades Submitted</h3>
+        <h4>0</h4>
+    </article>
+
+</section>
+
+
+<hr class="divider">
+
+<section id="subject-section">
+    <h3 class="myclasses">My Classes</h3>
+
+    <label for="class_dropdown">Select Class:</label>
+
+<select id="class_dropdown" name="class"> 
+        <option value="">Choose a Class</option>
+ <option value="Grade 1">Grade 1</option>
+    <option value="Grade 2">Grade 2</option>
+    <option value="Grade 3">Grade 3</option>
+    <option value="Grade 4">Grade 4</option>
+    <option value="Grade 5">Grade 5</option>
+    <option value="Grade 6">Grade 6</option>
+</select>
+
+<label for="subject_dropdown">Select Subject:</label>
+
+<select id="subject_dropdown" name="subject">
+    <option value="">Choose a Subject</option>
+</select>
+
+<button type="button" id="load_students">Load Students</button>
+
+<p id="selection_error"></p>
+
+<h4>Student List</h4>
+
+<table>
+    <thead>
+        <tr>
+            <th>Student ID</th>
+            <th>Student Name</th>
+            <th>Class</th>
+        </tr>
+    </thead>
+    <tbody id="student_list">
+
+    </tbody>
+</table>
+</section>
+
+<hr class="divider">
+
+<section id="grade-section">
+    <h3 class="studentGradeEntry">Student Grade Entry</h3>
+    
+    <label for="term_dropdown">Select Academic Term:</label>
+    <select id="term_dropdown" name="term">
+        <option value="">Choose a Term</option>
+        <option value="Term 1">Term 1</option>
+        <option value="Term 2">Term 2</option>
+        <option value="Term 3">Term 3</option>
+    </select>
+
+    <h4>Enter Student Grades</h4>
+    <table>
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Student Name</th>
+                <th>Classwork</th>
+                <th>Test</th>
+                <th>Examination</th>
+            </tr>
+        </thead>
+        <tbody id="grade_student_list">
+            
+        </tbody>
+    </table>
+
+     <button type="submit" id="submit_grades">Submit Grades</button>
+
+</section>
+
+<hr class="divider">
+
+<section id="report-section">
+    <h3 class="studentReportGenerator">Student Report Generator</h3>
+     <form>
+
+        <label for="report_student">Select Student:</label>
+
+        <select id="report_student" name="report_student">
+            <option value="">Choose a Student</option>
+        </select>
+
+        <button type="button" id="generate_report">Generate Report Card</button>
+
+    </form>
+
+    <div id="report_card">
+
+        <h3>Student Report Card</h3>
+
+    </div>
+
+    <button type="button" id="print_report">Print Report Card</button>
+
+</section>
+
+</main>
+
+<footer class="site-footer">
+
+        <div class="container">
+
+            <p>School Portal</p>
+
+            <p>
+                11½ Dunoon Road, Kingston 2, Jamaica
+            </p>
+
+            <p>
+                &copy; 2026 Vaz Preparatory School.
+                All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+<script src="teacher.js"></script>
+
+</body>
+</html>
