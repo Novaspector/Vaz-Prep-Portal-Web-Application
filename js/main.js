@@ -89,27 +89,70 @@ if (heroSlider) {
     startTimer();
 }
 
+
 /* ---------- 3. CONTACT FORM ---------- */
+
 const contactForm = document.getElementById("contactForm");
 const formMessage = document.getElementById("formMessage");
 
 if (contactForm && formMessage) {
+
     contactForm.addEventListener("submit", function (event) {
+
         // Prevent the browser from reloading the page
         event.preventDefault();
 
-        // Get the visitor's name
-        const visitorName = document.getElementById("fullName").value.trim();
+        // Collect the visitor's information
+        const enquiry = {
+            id: Date.now(),
+            fullName: document.getElementById("fullName").value.trim(),
+            email: document.getElementById("email").value.trim(),
+            subject: document.getElementById("subject").value,
+            message: document.getElementById("message").value.trim(),
+            date: new Date().toISOString()
+        };
 
-        // Display a confirmation message
-        formMessage.textContent =
-            "Thank you, " + visitorName +
-            "! Your form has been submitted for demonstration purposes. " +
-            "No email has been sent to the school.";
+        try {
 
-        formMessage.style.display = "block";
+            // Retrieve existing enquiries
+            const savedMessages = JSON.parse(
+                localStorage.getItem("vazMessages") || "[]"
+            );
 
-        // Clear the form fields
-        contactForm.reset();
+            // Make sure the stored data is an array
+            if (!Array.isArray(savedMessages)) {
+                throw new Error("Invalid message storage format.");
+            }
+
+            // Add the new enquiry
+            savedMessages.push(enquiry);
+
+            // Save the updated enquiries
+            localStorage.setItem(
+                "vazMessages",
+                JSON.stringify(savedMessages)
+            );
+
+            // Display confirmation
+            formMessage.textContent =
+                "Thank you, " + enquiry.fullName +
+                "! Your enquiry has been saved successfully. " +
+                "No email has been sent to the school.";
+
+            formMessage.style.display = "block";
+
+            // Clear the form
+            contactForm.reset();
+
+        } catch (error) {
+
+            console.error("Unable to save enquiry:", error);
+
+            formMessage.textContent =
+                "Sorry, your enquiry could not be saved. Please try again.";
+
+            formMessage.style.display = "block";
+        }
     });
 }
+
