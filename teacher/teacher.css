@@ -1,0 +1,515 @@
+
+/* ==========================================
+   VAZ PREPARATORY SCHOOL
+   TEACHER DASHBOARD STYLESHEET
+========================================== */
+
+
+:root {
+    --primary-color: #173B65;
+    --secondary-color: #D6AA43;
+    --accent-color: #EAF0F6;
+
+    --text-color: #263445;
+    --light-text: #FFFFFF;
+    --background-color: #F5F7FA;
+
+    --border-color: #DCE3EA;
+
+    --success-color: #198754;
+    --danger-color: #DC3545;
+
+    --font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* GENERAL PAGE STYLING */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+    color: var(--primary-color);
+    margin-top: 0;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* 3. Main containers */
+
+.mainContainer {
+    width: 100%;
+    max-width: none;
+    margin-left: 10px;
+    padding: 0 15px;
+}
+
+
+/* Header and Navigation */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 0;
+    max-width: 1400px;
+}
+
+
+/* School logo and name */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary-color);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.brand img {
+    height: 56px;
+    width: 56px;
+    object-fit: contain;
+}
+
+
+/* Navigation links */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    color: var(--primary-color);
+    font-weight: bold;
+    padding: 8px 0;
+    transition: 0.3s;
+}
+
+/* Navigation links */
+.nav-links a {
+    display: inline-block;
+    color: var(--primary-color);
+    font-weight: bold;
+    padding: 12px 16px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Hover and active navigation links */
+.nav-links a:hover,
+.nav-links a.active {
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+}
+
+.nav-links .nav-cta {
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+    padding: 10px 18px;
+    border-radius: 5px;
+}
+
+.nav-links .nav-cta:hover {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+/* Logout button */
+
+.nav-links .nav-cta {
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+    padding: 10px 18px;
+    border-radius: 5px;
+}
+
+.nav-links .nav-cta:hover {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+
+/* Mobile navigation button */
+
+.nav-toggle {
+    display: none;
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+/* 5. DASHBOARD WELCOME SECTION */
+
+.dashboard-welcome {
+    background-color: var(--accent-color);
+    border-left: 5px solid var(--secondary-color);
+    padding: 30px;
+    margin-top: 30px;
+    border-radius: 8px;
+}
+
+.dashboard-welcome h1 {
+    margin-bottom: 10px;
+}
+
+.dashboard-welcome p {
+    margin-bottom: 8px;
+}
+
+
+/* Dashboard stat cards */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin: 30px auto;
+    max-width: 800px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background-color: #FFFFFF;
+    padding: 35px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.divider{
+     border: none;
+    height: 3px;
+    background-color: var(--secondary-color);
+    width: 100%;
+    margin: 30px 0;
+}
+
+
+/* DASHBOARD CONTENT SECTIONS */
+
+.dashboard-section {
+    background-color: #FFFFFF;
+    padding: 25px;
+    margin-bottom: 30px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.dashboard-section h2 {
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+
+/* FORM LABELS AND INPUTS */
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+    color: var(--primary-color);
+}
+
+select,
+input[type="number"] {
+    width: 100%;
+    max-width: 350px;
+    padding: 11px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: #FFFFFF;
+    font-family: var(--font-family);
+    font-size: 14px;
+    color: var(--text-color);
+    margin-bottom: 18px;
+}
+
+select:focus,
+input[type="number"]:focus {
+    outline: 2px solid var(--secondary-color);
+    border-color: var(--primary-color);
+}
+
+.studentReportGenerator {
+    text-align: center;
+}
+
+.studentGradeEntry{
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* Buttons */
+
+button {
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--secondary-color);
+    outline-offset: 3px;
+}
+
+
+/* Error Messages */
+
+.error-message {
+    color: var(--danger-color);
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+
+/* Tables */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #FFFFFF;
+}
+
+thead {
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+}
+
+th {
+    color: #FFFFFF;
+    padding: 14px;
+    text-align: left;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+tbody tr:hover {
+    background-color: var(--accent-color);
+}
+
+
+/* Grade Inputs  */
+
+.grade-input {
+    width: 85px;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+
+/* Report Card */
+
+#report_card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-color);
+    padding: 30px;
+    margin-top: 25px;
+    border-radius: 8px;
+}
+
+#report_card h3,
+#report_card h4 {
+    text-align: center;
+}
+
+#report_card table {
+    margin-top: 20px;
+}
+
+
+/* Footer */
+
+.site-footer {
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+    padding: 30px 0;
+    margin-top: 40px;
+    text-align: center;
+}
+
+.site-footer h3 {
+    color: #FFFFFF;
+}
+
+.site-footer p {
+    margin-bottom: 8px;
+}
+
+
+/* Responsive Design for Tablets */
+
+@media screen and (max-width: 900px) {
+
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .brand {
+        font-size: 16px;
+    }
+
+}
+
+
+/* Responsive Design for Mobile Phones */
+
+@media screen and (max-width: 650px) {
+
+    .site-header .container {
+        flex-wrap: wrap;
+    }
+
+    .nav-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        gap: 15px;
+        padding: 15px 0;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-welcome {
+        padding: 20px;
+    }
+
+    .dashboard-section {
+        padding: 18px;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 600px;
+    }
+
+    .brand {
+        font-size: 14px;
+    }
+
+    .brand img {
+        height: 45px;
+        width: 45px;
+    }
+
+}
+
+
+/* 17. PRINT REPORT CARD */
+
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    #report_card,
+    #report_card * {
+        visibility: visible;
+    }
+
+    #report_card {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none;
+        box-shadow: none;
+    }
+
+}
+
+.myclasses{
+    text-align: center;
+}
+
+#submit_grades{
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+#print_report{
+    margin-top: 30px;
+}
+
+.welcome_message{
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--primary-color);
+}
