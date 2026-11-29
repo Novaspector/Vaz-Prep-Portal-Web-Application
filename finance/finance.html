@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Finance Dashboard | Vaz Preparatory School</title>
+
+    <!-- Shared School Website Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <!-- Finance Dashboard Styles -->
+    <link rel="stylesheet" href="finance.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container">
+
+            <a href="../index.html" class="brand">
+                <img src="../images/logo.jpg" alt="Vaz Preparatory School Logo">
+                <span>Vaz Preparatory School</span>
+            </a>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="finance.html" class="active">Dashboard</a></li>
+                    <li><a href="#fees-section">Fee Management</a></li>
+                    <li><a href="#payments-section">Payments</a></li>
+                    <li><a href="#search-section">Search Records</a></li>
+                    <li><a href="#reports-section">Reports</a></li>
+                    <li><a href="../index.html" class="nav-cta">Logout</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <section class="finance-welcome">
+            <h1>Financial Dashboard</h1>
+            <p>Manage school fees, payments and financial records.</p>
+        </section>
+
+        <!-- Financial Summary -->
+        <section class="finance-summary" id="dashboard-section">
+
+            <article class="finance-card">
+                <h2>Total Fees</h2>
+                <p id="totalFees">J$0.00</p>
+            </article>
+
+            <article class="finance-card">
+                <h2>Payments Received</h2>
+                <p id="totalPayments">J$0.00</p>
+            </article>
+
+            <article class="finance-card">
+                <h2>Outstanding Balance</h2>
+                <p id="outstandingBalance">J$0.00</p>
+            </article>
+
+            <article class="finance-card">
+                <h2>Payments Recorded</h2>
+                <p id="paymentCount">0</p>
+            </article>
+
+        </section>
+
+        <!-- Other finance sections will be added here -->
+
+        
+        <section id="fees-section">
+
+            <h2>Fee Management</h2>
+            <p class="section-description">
+                Assign and manage school fees for registered students.
+            </p>
+
+            <form id="feeForm" class="finance-form">
+
+                <div class="form-group">
+                    <label for="feeStudent">Student Name</label>
+                    <select id="feeStudent" required>
+                        <option value="">Select a student</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="feeType">Fee Type</label>
+                    <select id="feeType" required>
+                        <option value="">Select fee type</option>
+                        <option value="Tuition">Tuition</option>
+                        <option value="Registration">Registration</option>
+                        <option value="Books">Books</option>
+                        <option value="Uniform">Uniform</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="feeAmount">Amount (JMD)</label>
+                    <input
+                        type="number"
+                        id="feeAmount"
+                        min="1"
+                        step="0.01"
+                        placeholder="Enter fee amount"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="feeTerm">Academic Term</label>
+                    <select id="feeTerm" required>
+                        <option value="">Select academic term</option>
+                        <option value="Term 1">Term 1</option>
+                        <option value="Term 2">Term 2</option>
+                        <option value="Term 3">Term 3</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">
+                    Assign Fee
+                </button>
+
+                <p id="feeMessage" role="status"></p>
+
+            </form>
+
+            <h3>Assigned Fees</h3>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Fee Type</th>
+                            <th>Amount</th>
+                            <th>Term</th>
+                            <th>Date Assigned</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="feeTableBody">
+                        <!-- Fee records will appear here -->
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+                
+        <section id="payments-section">
+
+            <h2>Payment Management</h2>
+
+            <p class="section-description">
+                Record student payments and track outstanding fee balances.
+            </p>
+
+            <!-- Record Payment Form -->
+            <form id="paymentForm" class="finance-form">
+
+                <div class="form-group">
+                    <label for="paymentFee">Select Fee Record</label>
+                    <select id="paymentFee" required>
+                        <option value="">Select an assigned fee</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentAmount">Payment Amount (JMD)</label>
+                    <input
+                        type="number"
+                        id="paymentAmount"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Enter payment amount"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentMethod">Payment Method</label>
+                    <select id="paymentMethod" required>
+                        <option value="">Select payment method</option>
+                        <option value="Cash">Cash</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="Debit/Credit Card">Debit/Credit Card</option>
+                        <option value="Cheque">Cheque</option>
+                    </select>
+                </div>
+
+                <!-- Selected Fee Information -->
+                <div class="payment-details" id="paymentDetails">
+                    <h3>Selected Fee Information</h3>
+
+                    <p>
+                        <strong>Student:</strong>
+                        <span id="selectedStudent">Not selected</span>
+                    </p>
+
+                    <p>
+                        <strong>Fee Type:</strong>
+                        <span id="selectedFeeType">Not selected</span>
+                    </p>
+
+                    <p>
+                        <strong>Original Fee:</strong>
+                        <span id="selectedFeeAmount">J$0.00</span>
+                    </p>
+
+                    <p>
+                        <strong>Amount Already Paid:</strong>
+                        <span id="selectedAmountPaid">J$0.00</span>
+                    </p>
+
+                    <p>
+                        <strong>Outstanding Balance:</strong>
+                        <span id="selectedBalance">J$0.00</span>
+                    </p>
+                </div>
+
+                <button type="submit" class="btn" id="recordPaymentBtn">
+                    Record Payment
+                </button>
+
+                <p id="paymentMessage" role="status"></p>
+
+            </form>
+
+            <!-- Payment History -->
+            <h3>Payment History</h3>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Fee Type</th>
+                            <th>Amount Paid</th>
+                            <th>Payment Method</th>
+                            <th>Date Paid</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="paymentTableBody">
+                        <!-- Payment records will appear here -->
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <section id="search-section">
+
+            <h2>Search Financial Records</h2>
+
+            <p class="section-description">
+                Search and filter student fee and payment records.
+            </p>
+
+            <div class="finance-form">
+
+                <div class="form-group">
+                    <label for="searchStudent">Student Name</label>
+                    <input
+                        type="text"
+                        id="searchStudent"
+                        placeholder="Enter student name"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="searchRecordType">Record Type</label>
+                    <select id="searchRecordType">
+                        <option value="all">All Records</option>
+                        <option value="fees">Assigned Fees</option>
+                        <option value="payments">Payments</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="searchTerm">Academic Term</label>
+                    <select id="searchTerm">
+                        <option value="all">All Terms</option>
+                        <option value="Term 1">Term 1</option>
+                        <option value="Term 2">Term 2</option>
+                        <option value="Term 3">Term 3</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="searchFeeType">Fee Type</label>
+                    <select id="searchFeeType">
+                        <option value="all">All Fee Types</option>
+                        <option value="Tuition">Tuition</option>
+                        <option value="Registration">Registration</option>
+                        <option value="Books">Books</option>
+                        <option value="Uniform">Uniform</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="button" class="btn" id="searchRecordsBtn">
+                Search Records
+            </button>
+
+            <button type="button" class="btn" id="clearSearchBtn">
+                Clear Filters
+            </button>
+
+            <h3>Search Results</h3>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Record Type</th>
+                            <th>Fee Type</th>
+                            <th>Amount</th>
+                            <th>Term</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="searchResultsBody">
+                        <tr>
+                            <td colspan="7">Enter your search criteria.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section id="reports-section">
+
+            <h2>Financial Reports</h2>
+
+            <p class="section-description">
+                Generate and print financial summaries for the school.
+            </p>
+
+            <div class="report-summary">
+
+                <div class="report-card">
+                    <h3>Total Fees Assigned</h3>
+                    <p id="reportTotalFees">J$0.00</p>
+                </div>
+
+                <div class="report-card">
+                    <h3>Total Payments Received</h3>
+                    <p id="reportTotalPayments">J$0.00</p>
+                </div>
+
+                <div class="report-card">
+                    <h3>Outstanding Balances</h3>
+                    <p id="reportOutstanding">J$0.00</p>
+                </div>
+
+                <div class="report-card">
+                    <h3>Total Payment Transactions</h3>
+                    <p id="reportPaymentCount">0</p>
+                </div>
+
+            </div>
+
+            <div class="report-actions">
+
+                <button type="button" class="btn" id="generateReportBtn">
+                    Generate Report
+                </button>
+
+                <button type="button" class="btn" id="printReportBtn">
+                    Print Report
+                </button>
+
+            </div>
+
+            <div id="financialReport">
+
+                <div class="report-header">
+
+                    <img
+                        src="../images/logo.jpg"
+                        alt="Vaz Preparatory School Logo"
+                        class="report-logo"
+                    >
+
+                    <div class="report-heading">
+                        <h3>Vaz Preparatory School</h3>
+                        <h4>Financial Summary Report</h4>
+                    </div>
+
+                </div>
+
+                <p id="reportDate"></p>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Fee Type</th>
+                                <th>Fee Amount</th>
+                                <th>Amount Paid</th>
+                                <th>Outstanding</th>
+                                <th>Term</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reportTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Vaz Preparatory School. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="finance.js"></script>
+
+</body>
+</html>
