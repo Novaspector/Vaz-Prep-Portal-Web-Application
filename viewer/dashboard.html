@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Viewer Dashboard | Vaz Preparatory School</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="viewer.css">
+    <link rel="icon" href="../images/logo.jpg">
+
+    <script src="../js/storage.js" defer></script>
+    <script src="../js/auth.js" defer></script>
+    <script src="viewer.js" defer></script>
+</head>
+
+<body>
+
+    <!-- VAZ PREPARATORY SCHOOL
+         Group members: [Add full names, ID numbers and lab day/time]
+    -->
+
+    <header class="viewer-header">
+        <div class="viewer-brand">
+            <img src="../images/logo.jpg" alt="Vaz Preparatory School crest">
+
+            <div>
+                <h1>Vaz Preparatory School</h1>
+                <p>General User Portal</p>
+            </div>
+        </div>
+
+        <div class="viewer-header-actions">
+            <span class="viewer-role">Read-Only Viewer</span>
+            <button type="button" class="viewer-logout" onclick="logout()">
+                Logout
+            </button>
+        </div>
+    </header>
+
+    <main class="viewer-container">
+
+        <section class="viewer-welcome">
+            <p class="viewer-eyebrow">GENERAL USER PORTAL</p>
+            <h2>Welcome to the School Information Dashboard</h2>
+            <p>
+                View student information, academic records and financial
+                statements in one place.
+            </p>
+            <p class="viewer-notice">
+                Read-only access: records displayed here cannot be edited
+                or deleted.
+            </p>
+        </section>
+
+        <!-- SUMMARY CARDS -->
+        <section class="viewer-summary">
+
+            <article class="viewer-summary-card">
+                <span>Total Students</span>
+                <strong id="viewer-total-students">0</strong>
+            </article>
+
+            <article class="viewer-summary-card">
+                <span>Active Students</span>
+                <strong id="viewer-active-students">0</strong>
+            </article>
+
+            <article class="viewer-summary-card">
+                <span>Grade Records</span>
+                <strong id="viewer-total-grades">0</strong>
+            </article>
+
+            <article class="viewer-summary-card">
+                <span>Outstanding Fees</span>
+                <strong id="viewer-outstanding">J$0.00</strong>
+            </article>
+
+        </section>
+
+        <!-- SEARCH -->
+        <section class="viewer-panel">
+            <div class="viewer-section-heading">
+                <div>
+                    <p class="viewer-eyebrow">RECORD LOOKUP</p>
+                    <h2>Universal Search</h2>
+                </div>
+            </div>
+
+            <input
+                type="search"
+                id="viewer-search"
+                placeholder="Search by student name, student ID, grade or subject..."
+                aria-label="Search school records"
+            >
+
+            <p class="viewer-help">
+                Your search filters the student, academic and financial
+                records displayed below.
+            </p>
+        </section>
+
+        <!-- STUDENT PROFILES -->
+        <section class="viewer-panel">
+            <div class="viewer-section-heading">
+                <div>
+                    <p class="viewer-eyebrow">STUDENT DIRECTORY</p>
+                    <h2>Student Profiles</h2>
+                </div>
+            </div>
+
+            <div class="viewer-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Grade</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="viewer-students-body">
+                        <tr>
+                            <td colspan="4">Loading student records...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ACADEMIC RECORDS -->
+        <section class="viewer-panel">
+            <div class="viewer-section-heading">
+                <div>
+                    <p class="viewer-eyebrow">ACADEMIC RECORDS</p>
+                    <h2>Grades Directory</h2>
+                </div>
+            </div>
+
+            <div class="viewer-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Subject</th>
+                            <th>Assessment</th>
+                            <th>Score / Grade</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="viewer-grades-body">
+                        <tr>
+                            <td colspan="4">Loading academic records...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- FINANCIAL STATEMENTS -->
+        <section class="viewer-panel">
+            <div class="viewer-section-heading">
+                <div>
+                    <p class="viewer-eyebrow">FINANCIAL INFORMATION</p>
+                    <h2>Student Financial Statements</h2>
+                </div>
+            </div>
+
+            <div class="viewer-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student</th>
+                            <th>Assigned Fees</th>
+                            <th>Payments Received</th>
+                            <th>Outstanding Balance</th>
+                            <th>Account Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="viewer-finance-body">
+                        <tr>
+                            <td colspan="6">Loading financial statements...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="viewer-help">
+                Financial information is displayed for viewing only.
+                Payment processing and fee management remain restricted
+                to authorised administrators.
+            </p>
+        </section>
+
+        <!-- REPORTING -->
+        <section class="viewer-panel">
+            <div class="viewer-section-heading">
+                <div>
+                    <p class="viewer-eyebrow">REPORTING PLATFORM</p>
+                    <h2>School Overview</h2>
+                </div>
+            </div>
+
+            <div class="viewer-report-grid">
+
+                <div class="viewer-report-item">
+                    <span>Registered Students</span>
+                    <strong id="report-students">0</strong>
+                </div>
+
+                <div class="viewer-report-item">
+                    <span>Academic Records</span>
+                    <strong id="report-grades">0</strong>
+                </div>
+
+                <div class="viewer-report-item">
+                    <span>Total Fees Assigned</span>
+                    <strong id="report-fees">J$0.00</strong>
+                </div>
+
+                <div class="viewer-report-item">
+                    <span>Total Payments</span>
+                    <strong id="report-payments">J$0.00</strong>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="viewer-footer">
+        <p>Vaz Preparatory School | School Portal</p>
+        <p>&copy; 2026 Vaz Preparatory School. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

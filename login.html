@@ -1,104 +1,118 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Vaz Preparatory School | login</title>
+    <title>Vaz Preparatory School | Login</title>
 
     <!-- Main Stylesheets -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="icon" href="images/logo.jpg">
+
+    <!-- Authentication Scripts -->
+    <script src="js/storage.js" defer></script>
+    <script src="js/auth.js" defer></script>
 </head>
+
 <body>
+
+    <!-- ================= HEADER ================= -->
     <header class="site-header">
         <div class="container">
 
-                        <a href="index.html" class="brand">
+            <a href="index.html" class="brand">
                 <img src="images/logo.jpg" alt="Vaz Preparatory School crest">
                 <span>VAZ PREPARATORY SCHOOL</span>
             </a>
 
             <button class="nav-toggle" id="navToggle" type="button"
-                    aria-expanded="false" aria-controls="navLinks">Menu</button>
+                    aria-expanded="false" aria-controls="navLinks">
+                Menu
+            </button>
 
             <nav aria-label="Main navigation">
                 <ul class="nav-links" id="navLinks">
-                    <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+                    <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About Us</a></li>
                     <li><a href="contact.html">Contact</a></li>
-                    <li><a href="login.html" class="nav-cta">Portal Login</a></li>
+                    <li><a href="login.html" class="nav-cta active" aria-current="page">Portal Login</a></li>
                 </ul>
             </nav>
 
         </div>
     </header>
 
-<!-- ================= LOGIN CONTENT ================= -->
-<main class="container section">
 
-    <section class="login-section">
+    <!-- ================= LOGIN CONTENT ================= -->
+    <main class="container section">
 
-        <div class="login-card">
+        <section class="login-section">
 
-            <img src="images/logo.jpg"
-                 alt="Vaz Preparatory School crest"
-                 class="login-logo">
+            <div class="login-card">
 
-            <h1>School Portal</h1>
+                <img src="images/logo.jpg"
+                     alt="Vaz Preparatory School crest"
+                     class="login-logo">
 
-            <p class="login-intro">
-                Welcome to Vaz Preparatory School.
-                Please sign in to access your portal.
-            </p>
+                <h1>School Portal</h1>
 
-            <!-- Authentication will be connected by Student 2 -->
-            <form id="loginForm">
-
-                <div class="form-group">
-                    <label for="username">Username</label>
-                    <input
-                        type="text"
-                        id="username"
-                        name="username"
-                        placeholder="Enter your username"
-                        autocomplete="username"
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Enter your password"
-                        autocomplete="current-password"
-                        required
-                    >
-                </div>
-
-                <button type="submit" class="btn login-btn">
-                    Sign In
-                </button>
-
-                <p id="loginMessage">
-                    Access is available to authorised school users.
+                <p class="login-intro">
+                    Welcome to Vaz Preparatory School.
+                    Please sign in to access your portal.
                 </p>
 
-            </form>
+                <!-- Login Form -->
+                <form id="loginForm" onsubmit="login(event)">
 
-            <a href="index.html" class="login-back">
-                Return to School Website
-            </a>
+                    <div class="form-group">
+                        <label for="username">Username</label>
 
-        </div>
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
 
-    </section>
+                    <div class="form-group">
+                        <label for="password">Password</label>
 
-</main>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn login-btn">
+                        Sign In
+                    </button>
+
+                    <p id="loginMessage">
+                        Access is available to authorised school users.
+                    </p>
+
+                </form>
+
+                <a href="index.html" class="login-back">
+                    Return to School Website
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
 
     <!-- ================= FOOTER ================= -->
     <footer class="site-footer">
@@ -121,6 +135,10 @@
         </div>
 
     </footer>
+
+
+    <!-- Main Website JavaScript -->
     <script src="js/main.js"></script>
+
 </body>
 </html>
