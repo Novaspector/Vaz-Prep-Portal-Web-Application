@@ -94,17 +94,26 @@ button {
     font-size: 13px;
 }
 
-.logout-btn {
+.logout-btn,
+.finance-btn {
+    min-width: 100px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background-color: #ffffff;
     color: #000080;
     border: none;
-    padding: 9px 18px;
     border-radius: 5px;
+    padding: 0 18px;
+    font-size: 14px;
     font-weight: 700;
+    text-decoration: none;
     transition: background-color 0.2s;
 }
 
-.logout-btn:hover {
+.logout-btn:hover,
+.finance-btn:hover {
     background-color: #ffd700;
 }
 
